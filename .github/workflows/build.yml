@@ -25,9 +25,11 @@ jobs:
     uses: ./.github/workflows/build-custom-vulkan.yml
     with:
       vulkan: 'KhronosGroup/Vulkan-Headers'
+      cmake: '4.2.3' # Old Vulkan-Headers tags gate the C++ modules on the experimental `import std` of CMake < 4.5
   build-max-vulkan:
     name: Build with Vulkan ${{needs.find-latest-vulkan.outputs.latest-vulkan}}
     needs: find-latest-vulkan
     uses: ./.github/workflows/build-custom-vulkan.yml
     with:
       vulkan: ${{format('KhronosGroup/Vulkan-Headers#{0}', needs.find-latest-vulkan.outputs.latest-vulkan)}}
+      cmake: '4.5.1' # Vulkan-Headers >= 1.4.371 requires CMake 4.5 for the C++ modules

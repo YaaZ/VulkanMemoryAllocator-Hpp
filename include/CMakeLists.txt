@@ -25,7 +25,13 @@ if (TARGET Vulkan::HppModule)
             FILE_SET CXX_MODULES
             FILES "${CMAKE_CURRENT_SOURCE_DIR}/vk_mem_alloc.cppm")
     target_compile_features(VulkanMemoryAllocator-HppModule PUBLIC cxx_std_23)
-    set_target_properties(VulkanMemoryAllocator-HppModule PROPERTIES CXX_MODULE_STD ON)
+    if (CMAKE_VERSION VERSION_LESS 4.5)
+        # `import std` is experimental before CMake 4.5 and must be requested per target.
+        set_target_properties(VulkanMemoryAllocator-HppModule PROPERTIES CXX_MODULE_STD ON)
+    else ()
+        # CMake 4.5 removed CXX_MODULE_STD: `import std` works for any target that is scanned for modules.
+        set_target_properties(VulkanMemoryAllocator-HppModule PROPERTIES CXX_SCAN_FOR_MODULES ON)
+    endif ()
     target_link_libraries(VulkanMemoryAllocator-HppModule PUBLIC VulkanMemoryAllocator-Hpp Vulkan::HppModule)
 
     # VulkanMemoryAllocator dependency.
