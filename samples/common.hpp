@@ -1,9 +1,11 @@
+#define VMA_IMPLEMENTATION
+#include "vk_mem_alloc.h"
+
 #ifdef USE_MODULES
 import std;
 import vulkan;
 import vk_mem_alloc;
 #else
-#define VMA_IMPLEMENTATION
 #include "vk_mem_alloc.hpp"
 #include "vk_mem_alloc_raii.hpp"
 VULKAN_HPP_DEFAULT_DISPATCH_LOADER_DYNAMIC_STORAGE
