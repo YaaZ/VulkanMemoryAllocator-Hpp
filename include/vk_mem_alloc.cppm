@@ -1,9 +1,10 @@
 module;
+#include <cassert>
+
 #ifdef VMA_HPP_ENABLE_VOLK
 #include "volk.h"
 #endif
 
-#define VMA_IMPLEMENTATION
 #include "vk_mem_alloc.h"
 
 #define VULKAN_HPP_CXX_MODULE

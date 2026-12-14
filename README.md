@@ -81,6 +81,12 @@ target_sources(<target> PRIVATE
 ```
 
 ```c++
+// In one translation unit
+#define VMA_IMPLEMENTATION
+#include <vk_mem_alloc.h>
+```
+
+```c++
 import vk_mem_alloc;
 ```
 
